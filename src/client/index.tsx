@@ -20,6 +20,7 @@ import {
   selectedEffortIndex,
   type EffortLike,
 } from "./logic";
+import { resolveSkinStyles } from "./theme-config";
 
 const PACKAGE_ID = "dsh-client-musk-intensity-skin";
 const LOCALE_NAMESPACE = "musk.skin";
@@ -769,7 +770,7 @@ function createPreferenceStore(): PreferenceStore {
 export function apply(ctx: ClientContext) {
   const style = document.createElement("style");
   style.dataset.plugin = PACKAGE_ID;
-  style.textContent = styles;
+  style.textContent = resolveSkinStyles(styles);
   document.head.append(style);
   ctx.effect(() => () => style.remove(), "musk-intensity-skin: scoped styles");
 

@@ -1,3 +1,5 @@
+import { SKIN_THEME } from "./theme-config";
+
 export const PREVIEW_MAX_FRAME = 240;
 export const MAX_LEVEL = 30;
 
@@ -51,7 +53,7 @@ const STOPS: readonly PaletteStop[] = [
   { at: 12, page: [171, 168, 162], surface: [211, 208, 201], surface2: [190, 186, 179], ink: [27, 26, 24], secondary: [83, 79, 74], accent: [166, 54, 42], portraitOpacity: 0.94 },
   { at: 18, page: [117, 112, 106], surface: [154, 148, 140], surface2: [128, 122, 115], ink: [24, 22, 20], secondary: [65, 61, 56], accent: [154, 56, 42], portraitOpacity: 0.94 },
   { at: 24, page: [43, 39, 37], surface: [48, 43, 40], surface2: [58, 51, 46], ink: [244, 241, 232], secondary: [184, 180, 169], accent: [181, 92, 54], portraitOpacity: 0.94 },
-  { at: 30, page: [17, 17, 17], surface: [30, 27, 25], surface2: [41, 35, 30], ink: [244, 241, 232], secondary: [184, 180, 169], accent: [193, 154, 73], portraitOpacity: 0.94 },
+  { at: 30, page: [17, 17, 17], surface: [30, 27, 25], surface2: [41, 35, 30], ink: [244, 241, 232], secondary: [184, 180, 169], accent: SKIN_THEME.accentRgb, portraitOpacity: 0.94 },
 ];
 
 export function clampFrame(value: number): number {
@@ -163,7 +165,7 @@ export function paletteForFrame(rawFrame: number): Palette {
   const secondary = ui.secondary;
   // Keep Harness' native blue in the light shell. The original calibrator's
   // Mars red becomes the product accent once the dark region begins.
-  const accent: Rgb = dark ? [196, 54, 42] : [65, 118, 230];
+  const accent: Rgb = dark ? SKIN_THEME.accentRgb : [65, 118, 230];
   const accentHover = mix(accent, ink, 0.13);
 
   return {

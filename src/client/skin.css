@@ -75,12 +75,7 @@ body[data-musk-skin="on"] {
   --dsw-alias-bg-layer-1: var(--musk-layer-1) !important;
   --dsw-alias-bg-layer-2: var(--musk-layer-2) !important;
   --dsw-alias-bg-layer-3: var(--musk-layer-3) !important;
-  --dsw-alias-bg-overlay: var(--musk-layer-2) !important;
-  --dsw-alias-bg-module-platform: var(--musk-layer-3) !important;
-  --dsw-alias-bg-multi-select: var(--musk-layer-2) !important;
   --dsw-specific-sidebar-fill: var(--musk-sidebar) !important;
-  --dsw-specific-sidebar-nav-item-active: var(--musk-layer-3) !important;
-  --dsw-specific-sidebar-nav-item-hover: var(--musk-hover) !important;
   --dsw-alias-label-primary: var(--musk-ink) !important;
   --dsw-alias-label-primary-dimmed: var(--musk-ink) !important;
   --dsw-alias-label-secondary: var(--musk-secondary) !important;
@@ -116,18 +111,6 @@ body[data-musk-skin="on"] {
   background: var(--musk-page) !important;
 }
 
-/* The settings panel is a fixed portal. Bind its surfaces explicitly so it
-   cannot retain a previous skin's module/background colors between skins. */
-body[data-musk-skin="on"] [class*="VOzbGW_panel"],
-body[data-musk-skin="on"] [class*="VOzbGW_content"],
-body[data-musk-skin="on"] [class*="VOzbGW_options"] {
-  background: var(--musk-layer-2) !important;
-}
-
-body[data-musk-skin="on"] [class*="VOzbGW_nav"] {
-  background: var(--musk-sidebar) !important;
-}
-
 body[data-musk-skin="on"]:is(
   [data-musk-stage="0"],
   [data-musk-stage="1"],
@@ -154,12 +137,12 @@ body[data-musk-skin="on"]:is(
 }
 
 body[data-musk-skin="on"][data-musk-stage="5"] {
-  --dsw-alias-brand-primary-new-colorprimary-new-color: #c4362a !important;
-  --dsw-alias-brand-primary: #c4362a !important;
-  --dsw-alias-brand-text: #ff8a78 !important;
-  --dsw-alias-button-info-fill: #c4362a !important;
-  --dsw-alias-button-info-hover: #ff8a78 !important;
-  --dsw-alias-state-business-primary: #c4362a !important;
+  --dsw-alias-brand-primary-new-colorprimary-new-color: __SKIN_ACCENT__ !important;
+  --dsw-alias-brand-primary: __SKIN_ACCENT__ !important;
+  --dsw-alias-brand-text: __SKIN_ACCENT_HIGHLIGHT__ !important;
+  --dsw-alias-button-info-fill: __SKIN_ACCENT__ !important;
+  --dsw-alias-button-info-hover: __SKIN_ACCENT_HIGHLIGHT__ !important;
+  --dsw-alias-state-business-primary: __SKIN_ACCENT__ !important;
   --dsw-alias-bg-module-platform: var(--musk-layer-3) !important;
   --dsw-specific-sidebar-nav-item-active: var(--musk-layer-3) !important;
   --dsw-specific-sidebar-nav-item-hover: var(--musk-hover) !important;
@@ -225,13 +208,13 @@ body[data-musk-skin="on"][data-ds-dark-theme]:is(
    Retarget only that gradient's color tokens in the custom dark skin; keep
    the host's text clipping and shimmer behavior, and leave light mode alone. */
 body[data-musk-skin="on"][data-musk-stage="5"] [class*="_turnStatus"] {
-  --dsw-static-deepseek-500: #c4362a !important;
-  --dsw-static-deepseek-200: #ff8a78 !important;
+  --dsw-static-deepseek-500: __SKIN_ACCENT__ !important;
+  --dsw-static-deepseek-200: __SKIN_ACCENT_HIGHLIGHT__ !important;
 }
 
 body[data-musk-skin="on"][data-musk-stage="5"] [class*="_turnStatusClock"] {
-  color: #c4362a !important;
-  -webkit-text-fill-color: #c4362a !important;
+  color: __SKIN_ACCENT__ !important;
+  -webkit-text-fill-color: __SKIN_ACCENT__ !important;
 }
 
 /* Preserve the wordmark badge contrast in the low-intensity shell. */
@@ -254,7 +237,7 @@ body[data-musk-skin="on"]:is(
 }
 
 body[data-musk-skin="on"][data-musk-stage="5"] button[aria-label="新建会话"] svg[viewBox="0 0 182 24"] > rect[width="52"] {
-  fill: #c4362a !important;
+  fill: __SKIN_ACCENT__ !important;
 }
 
 body[data-musk-skin="on"][data-musk-stage="5"] button[aria-label="新建会话"] svg[viewBox="0 0 182 24"] > g[clip-path*="badge"] path {
@@ -262,17 +245,17 @@ body[data-musk-skin="on"][data-musk-stage="5"] button[aria-label="新建会话"]
 }
 
 body[data-musk-skin="on"][data-musk-stage="5"] [aria-label^="选择模型"] > span:nth-of-type(2) {
-  color: #ff8a78 !important;
+  color: __SKIN_ACCENT_HIGHLIGHT__ !important;
 }
 
 body[data-musk-skin="on"][data-musk-stage="5"] [class*="heroGlow"] ellipse {
-  fill: #c4362a !important;
+  fill: __SKIN_ACCENT__ !important;
   fill-opacity: 0.16 !important;
 }
 
 body[data-musk-skin="on"][data-musk-stage="5"] span[class*="_previewBadge"] {
   color: #171816 !important;
-  background: #c4362a !important;
+  background: __SKIN_ACCENT__ !important;
 }
 
 body[data-musk-skin="on"][data-musk-stage="5"] button[aria-label="发送消息"] {
