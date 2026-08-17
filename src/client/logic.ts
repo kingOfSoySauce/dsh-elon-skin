@@ -1,7 +1,8 @@
 export const PREVIEW_MAX_FRAME = 240;
 export const MAX_LEVEL = 30;
 
-const LIANG_RANKS = ["小难梁", "牢梁", "梁子", "梁圣", "梁神", "梁祖"] as const;
+const MUSK_RANKS = ["埃隆酱", "马一龙", "硅谷钢铁侠", "马圣", "马祖"] as const;
+const MUSK_RANK_STARTS = [0, 6, 12, 21, 30] as const;
 
 export interface EffortLike {
   id: string;
@@ -43,7 +44,7 @@ interface PaletteStop {
 }
 
 // These are the original calibrator's six stage anchors: pale neutral at the
-// low end, progressively smoked surfaces, then charcoal and antique gold.
+// low end, progressively smoked Mars surfaces, then charcoal and Mars red.
 const STOPS: readonly PaletteStop[] = [
   { at: 0, page: [232, 233, 229], surface: [248, 248, 245], surface2: [238, 239, 235], ink: [23, 24, 22], secondary: [112, 116, 111], accent: [181, 43, 36], portraitOpacity: 0.92 },
   { at: 6, page: [211, 211, 206], surface: [239, 239, 234], surface2: [224, 224, 218], ink: [26, 26, 24], secondary: [101, 101, 96], accent: [181, 43, 36], portraitOpacity: 0.93 },
@@ -104,17 +105,20 @@ export function portraitBlendForLevel(level: number, anchors: readonly number[])
   };
 }
 
-export function liangRankForFrame(rawFrame: number): string {
+export function muskRankForFrame(rawFrame: number): string {
   const level = (clampFrame(rawFrame) / PREVIEW_MAX_FRAME) * MAX_LEVEL;
-  const index = level >= MAX_LEVEL ? LIANG_RANKS.length - 1 : Math.floor(level / 6);
-  return LIANG_RANKS[Math.min(LIANG_RANKS.length - 1, Math.max(0, index))];
+  let index = 0;
+  for (let candidate = 1; candidate < MUSK_RANK_STARTS.length; candidate += 1) {
+    if (level >= MUSK_RANK_STARTS[candidate]) index = candidate;
+  }
+  return MUSK_RANKS[Math.min(MUSK_RANKS.length - 1, Math.max(0, index))];
 }
 
 export function indicatorLabel(rawFrame: number, efforts: readonly EffortLike[]): string {
   const effort = efforts[nearestEffortIndex(rawFrame, efforts)];
   return effort === undefined
-    ? liangRankForFrame(rawFrame)
-    : `${liangRankForFrame(rawFrame)} · ${effort.name}`;
+    ? muskRankForFrame(rawFrame)
+    : `${muskRankForFrame(rawFrame)} · ${effort.name}`;
 }
 
 function lerp(a: number, b: number, amount: number): number {
@@ -146,7 +150,8 @@ export function paletteForFrame(rawFrame: number): Palette {
     : (level - portraitFrom.at) / (portraitTo.at - portraitFrom.at);
 
   // The UI itself is intentionally binary: levels 0–23 keep the native light
-  // shell; entering the original 梁神/梁祖 region at level 24 switches black/gold.
+  // shell; entering the Mars-saint/Mars-ancestor region at level 24 switches
+  // to the charcoal/red shell.
   const dark = level >= 24;
   const stage = dark ? 5 : 0;
   const ui = dark ? STOPS[5] : STOPS[0];
@@ -157,8 +162,8 @@ export function paletteForFrame(rawFrame: number): Palette {
   const ink = ui.ink;
   const secondary = ui.secondary;
   // Keep Harness' native blue in the light shell. The original calibrator's
-  // antique gold only becomes the product accent once the dark region begins.
-  const accent: Rgb = dark ? [193, 154, 73] : [65, 118, 230];
+  // Mars red becomes the product accent once the dark region begins.
+  const accent: Rgb = dark ? [196, 54, 42] : [65, 118, 230];
   const accentHover = mix(accent, ink, 0.13);
 
   return {

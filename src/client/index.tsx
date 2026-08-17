@@ -21,37 +21,26 @@ import {
   type EffortLike,
 } from "./logic";
 
-const PACKAGE_ID = "dsh-client-liang-intensity-skin";
-const LOCALE_NAMESPACE = "liang.skin";
+const PACKAGE_ID = "dsh-client-musk-intensity-skin";
+const LOCALE_NAMESPACE = "musk.skin";
 const ASSET_PREFIX = `/plugins/${PACKAGE_ID}/assets`;
-const VIDEO_DURATION = 8.033;
-const PREFERENCE_KEY = "dsh-liang-intensity-skin.enabled";
-const BIND_EFFORT_KEY = "dsh-liang-intensity-skin.bind-effort";
+const PREFERENCE_KEY = "dsh-musk-intensity-skin.enabled";
+const BIND_EFFORT_KEY = "dsh-musk-intensity-skin.bind-effort";
 
 const PORTRAIT_ANCHORS = [
   { level: 0, file: "stage-00.png" },
-  { level: 1, file: "level-01.png" },
   { level: 3, file: "level-03.png" },
-  { level: 4, file: "level-04.png" },
   { level: 6, file: "stage-06.png" },
-  { level: 7, file: "level-07.png" },
   { level: 9, file: "level-09.png" },
-  { level: 10, file: "level-10.png" },
+  { level: 11, file: "level-11.png" },
   { level: 12, file: "stage-12.png" },
-  { level: 13, file: "level-13.png" },
-  { level: 14, file: "level-14.png" },
-  { level: 15, file: "bridge-15.png" },
-  { level: 16, file: "level-16.png" },
+  { level: 15, file: "level-15.png" },
   { level: 17, file: "level-17.png" },
-  { level: 18, file: "stage-18.png" },
   { level: 19, file: "level-19.png" },
-  { level: 21, file: "level-21.png" },
-  { level: 22, file: "level-22.png" },
-  { level: 24, file: "stage-24.png" },
+  { level: 21, file: "stage-21.png" },
+  { level: 23, file: "level-23.png" },
   { level: 25, file: "level-25.png" },
-  { level: 27, file: "bridge-27.png" },
   { level: 28, file: "level-28.png" },
-  { level: 29, file: "level-29.png" },
   { level: 30, file: "stage-30.png" },
 ] as const;
 
@@ -119,21 +108,21 @@ interface SettingsRowProps {
 }
 
 const cssVariables = [
-  "--liang-strength",
-  "--liang-page",
-  "--liang-bg-base",
-  "--liang-layer-1",
-  "--liang-layer-2",
-  "--liang-layer-3",
-  "--liang-sidebar",
-  "--liang-ink",
-  "--liang-secondary",
-  "--liang-tertiary",
-  "--liang-border",
-  "--liang-accent",
-  "--liang-accent-hover",
-  "--liang-hover",
-  "--liang-portrait-opacity",
+  "--musk-strength",
+  "--musk-page",
+  "--musk-bg-base",
+  "--musk-layer-1",
+  "--musk-layer-2",
+  "--musk-layer-3",
+  "--musk-sidebar",
+  "--musk-ink",
+  "--musk-secondary",
+  "--musk-tertiary",
+  "--musk-border",
+  "--musk-accent",
+  "--musk-accent-hover",
+  "--musk-hover",
+  "--musk-portrait-opacity",
 ] as const;
 
 class SkinPresenter {
@@ -157,7 +146,7 @@ class SkinPresenter {
     this.scope = scope;
     this.theme = theme;
     this.root = document.createElement("div");
-    this.root.className = "liang-skin-backdrop";
+    this.root.className = "musk-skin-backdrop";
     this.root.dataset.plugin = PACKAGE_ID;
     this.root.dataset.media = "sequence";
     this.root.setAttribute("aria-hidden", "true");
@@ -166,24 +155,13 @@ class SkinPresenter {
     this.video.muted = true;
     this.video.playsInline = true;
     this.video.preload = "auto";
-    // A video poster stays painted while a paused video is scrubbed in some
-    // browsers, which would make every effort show the same portrait. Keep the
-    // separate image element as the true load-error fallback instead.
-    const webm = document.createElement("source");
-    webm.src = `${ASSET_PREFIX}/liang-evolution.webm`;
-    webm.type = "video/webm";
-    const mp4 = document.createElement("source");
-    mp4.src = `${ASSET_PREFIX}/liang-evolution.mp4`;
-    mp4.type = "video/mp4";
-    this.video.append(webm, mp4);
-
     this.poster = document.createElement("img");
-    this.poster.className = "liang-skin-poster";
-    this.poster.src = `${ASSET_PREFIX}/liang-poster.png`;
+    this.poster.className = "musk-skin-poster";
+    this.poster.src = `${ASSET_PREFIX}/musk-poster.png`;
     this.poster.alt = "";
 
     this.portrait = document.createElement("img");
-    this.portrait.className = "liang-skin-sequence-frame";
+    this.portrait.className = "musk-skin-sequence-frame";
     this.portrait.alt = "";
     this.portrait.draggable = false;
     this.portrait.addEventListener("error", this.handleSequenceError);
@@ -197,10 +175,7 @@ class SkinPresenter {
     this.root.append(this.video, this.portrait, this.poster);
     document.body.prepend(this.root);
 
-    this.video.addEventListener("loadedmetadata", this.handleMetadata);
-    this.video.addEventListener("error", this.handleVideoError);
     this.poster.addEventListener("error", this.handlePosterError);
-    this.video.load();
     this.unsubscribe = scope.subscribe(() => this.syncSettings());
     this.syncSettings();
   }
@@ -237,12 +212,12 @@ class SkinPresenter {
     this.enabled = enabled;
     if (enabled) {
       if (!this.root.isConnected) document.body.prepend(this.root);
-      document.body.dataset.liangSkin = "on";
+      document.body.dataset.muskSkin = "on";
       this.applyFrame();
     } else {
       this.root.remove();
-      delete document.body.dataset.liangSkin;
-      delete document.body.dataset.liangStage;
+      delete document.body.dataset.muskSkin;
+      delete document.body.dataset.muskStage;
       for (const name of cssVariables) document.body.style.removeProperty(name);
     }
   }
@@ -263,22 +238,22 @@ class SkinPresenter {
     const palette = paletteForFrame(this.frame);
     const body = document.body;
     this.syncNativeTheme(palette.stage === 5 ? "dark" : "light");
-    body.dataset.liangStage = String(palette.stage);
-    body.style.setProperty("--liang-strength", String(palette.strength));
-    body.style.setProperty("--liang-page", palette.page);
-    body.style.setProperty("--liang-bg-base", palette.base);
-    body.style.setProperty("--liang-layer-1", palette.layer1);
-    body.style.setProperty("--liang-layer-2", palette.layer2);
-    body.style.setProperty("--liang-layer-3", palette.layer3);
-    body.style.setProperty("--liang-sidebar", palette.sidebar);
-    body.style.setProperty("--liang-ink", palette.ink);
-    body.style.setProperty("--liang-secondary", palette.secondary);
-    body.style.setProperty("--liang-tertiary", palette.tertiary);
-    body.style.setProperty("--liang-border", palette.border);
-    body.style.setProperty("--liang-accent", palette.accent);
-    body.style.setProperty("--liang-accent-hover", palette.accentHover);
-    body.style.setProperty("--liang-hover", palette.hover);
-    body.style.setProperty("--liang-portrait-opacity", palette.portraitOpacity);
+    body.dataset.muskStage = String(palette.stage);
+    body.style.setProperty("--musk-strength", String(palette.strength));
+    body.style.setProperty("--musk-page", palette.page);
+    body.style.setProperty("--musk-bg-base", palette.base);
+    body.style.setProperty("--musk-layer-1", palette.layer1);
+    body.style.setProperty("--musk-layer-2", palette.layer2);
+    body.style.setProperty("--musk-layer-3", palette.layer3);
+    body.style.setProperty("--musk-sidebar", palette.sidebar);
+    body.style.setProperty("--musk-ink", palette.ink);
+    body.style.setProperty("--musk-secondary", palette.secondary);
+    body.style.setProperty("--musk-tertiary", palette.tertiary);
+    body.style.setProperty("--musk-border", palette.border);
+    body.style.setProperty("--musk-accent", palette.accent);
+    body.style.setProperty("--musk-accent-hover", palette.accentHover);
+    body.style.setProperty("--musk-hover", palette.hover);
+    body.style.setProperty("--musk-portrait-opacity", palette.portraitOpacity);
     this.updatePortrait(palette.level);
     this.seek(this.frame);
   }
@@ -302,7 +277,7 @@ class SkinPresenter {
 
   private seek(frame: number) {
     if (this.video.readyState < 1 || this.video.duration === 0) return;
-    const duration = Number.isFinite(this.video.duration) ? this.video.duration : VIDEO_DURATION;
+    const duration = Number.isFinite(this.video.duration) ? this.video.duration : 0;
     const target = Math.min(Math.max(0, duration - 0.001), (frame / PREVIEW_MAX_FRAME) * duration);
     if (Math.abs(this.video.currentTime - target) > 0.025) this.video.currentTime = target;
   }
@@ -329,8 +304,8 @@ class SkinPresenter {
     this.poster.removeEventListener("error", this.handlePosterError);
     for (const image of this.preloads) image.src = "";
     this.root.remove();
-    document.body.removeAttribute("data-liang-skin");
-    delete document.body.dataset.liangStage;
+    document.body.removeAttribute("data-musk-skin");
+    delete document.body.dataset.muskStage;
     for (const name of cssVariables) document.body.style.removeProperty(name);
   }
 }
@@ -348,7 +323,7 @@ function modelReasoning(state: ModelDirectoryState) {
   };
 }
 
-function LiangEffortSlider({ directory, load, select, presenter, scope }: SliderProps) {
+function MuskEffortSlider({ directory, load, select, presenter, scope }: SliderProps) {
   const state = useSyncExternalStore(
     (listener) => directory.subscribe(listener),
     () => directory.getSnapshot(),
@@ -429,30 +404,30 @@ function LiangEffortSlider({ directory, load, select, presenter, scope }: Slider
 
   return (
     <div
-      className="liang-effort-control"
+      className="musk-effort-control"
       data-plugin={PACKAGE_ID}
       data-state={failed ? "error" : pending ? "pending" : "ready"}
       title={bindEffort ? previewEffort?.name : undefined}
     >
       {interacting && (
         <output
-          className="liang-effort-control__tooltip"
-          style={{ "--liang-slider-ratio": progressRatio } as React.CSSProperties}
+          className="musk-effort-control__tooltip"
+          style={{ "--musk-slider-ratio": progressRatio } as React.CSSProperties}
         >
           {tooltipLabel}
         </output>
       )}
-      <div className="liang-effort-control__ticks" aria-hidden="true">
+      <div className="musk-effort-control__ticks" aria-hidden="true">
         {efforts.map((effort, index) => (
           <i
-            className="liang-effort-control__tick"
+            className="musk-effort-control__tick"
             key={effort.id}
             style={{ left: `${(frameForEffort(index, efforts.length) / PREVIEW_MAX_FRAME) * 100}%` }}
           />
         ))}
       </div>
       <input
-        className="liang-effort-control__range"
+        className="musk-effort-control__range"
         type="range"
         min={0}
         max={PREVIEW_MAX_FRAME}
@@ -504,16 +479,16 @@ function LiangEffortSlider({ directory, load, select, presenter, scope }: Slider
   );
 }
 
-type AppearanceChoice = NativeThemeId | "system" | "liang";
+type AppearanceChoice = NativeThemeId | "system" | "musk";
 
 const APPEARANCE_CHOICES: readonly { id: AppearanceChoice; labelKey: string }[] = [
   { id: "light", labelKey: "appearance.light" },
   { id: "dark", labelKey: "appearance.dark" },
   { id: "system", labelKey: "appearance.system" },
-  { id: "liang", labelKey: "appearance.liang" },
+  { id: "musk", labelKey: "appearance.musk" },
 ];
 
-function NativeAppearanceIcon({ id }: { id: Exclude<AppearanceChoice, "liang"> }) {
+function NativeAppearanceIcon({ id }: { id: Exclude<AppearanceChoice, "musk"> }) {
   if (id === "light") {
     return (
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -556,7 +531,7 @@ function AppearanceSkinRow({ scope, presenter, theme, subscribeTheme, t }: Setti
     () => theme.getTheme().preference,
   );
   const selected = snapshot.enabled
-    ? "liang"
+    ? "musk"
     : preference === "light" || preference === "dark" || preference === "system"
       ? preference
       : "system";
@@ -566,7 +541,7 @@ function AppearanceSkinRow({ scope, presenter, theme, subscribeTheme, t }: Setti
     if (next === selected || pending) return;
     setPending(true);
     try {
-      if (next === "liang") {
+      if (next === "musk") {
         await presenter.choose(true);
       } else {
         // Disable the custom skin first. This is intentionally unconditional:
@@ -581,20 +556,20 @@ function AppearanceSkinRow({ scope, presenter, theme, subscribeTheme, t }: Setti
   };
 
   return (
-    <div className="liang-settings-row" data-plugin={PACKAGE_ID}>
-      <span className="liang-settings-row__title">{t("appearance.title")}</span>
-      <div className="liang-settings-row__choices">
+    <div className="musk-settings-row" data-plugin={PACKAGE_ID}>
+      <span className="musk-settings-row__title">{t("appearance.title")}</span>
+      <div className="musk-settings-row__choices">
         {APPEARANCE_CHOICES.map(({ id, labelKey }) => (
           <button
-            className={`liang-settings-row__choice${id === "liang" ? " liang-settings-row__choice--liang" : ""}`}
+            className={`musk-settings-row__choice${id === "musk" ? " musk-settings-row__choice--musk" : ""}`}
             type="button"
             aria-pressed={selected === id}
             disabled={pending}
             onClick={() => void choose(id)}
             key={id}
           >
-            {id === "liang" ? (
-              <span className="liang-settings-row__liang-icon" aria-hidden="true">◈</span>
+            {id === "musk" ? (
+              <span className="musk-settings-row__musk-icon" aria-hidden="true">◈</span>
             ) : (
               <NativeAppearanceIcon id={id} />
             )}
@@ -608,11 +583,11 @@ function AppearanceSkinRow({ scope, presenter, theme, subscribeTheme, t }: Setti
 
 const NATIVE_APPEARANCE_GROUP = '[class*="_8HJdBW_group"]';
 const NATIVE_APPEARANCE_ROW = '[class*="_8HJdBW_cubeRow"]';
-const LIANG_APPEARANCE_BUTTON = "liang-appearance-choice";
-const LIANG_BINDING_CONTROL = "liang-appearance-binding";
-const LIANG_BINDING_INPUT = "liang-appearance-binding__input";
+const MUSK_APPEARANCE_BUTTON = "musk-appearance-choice";
+const MUSK_BINDING_CONTROL = "musk-appearance-binding";
+const MUSK_BINDING_INPUT = "musk-appearance-binding__input";
 
-function installLiangAppearanceButton(scope: PreferenceStore, presenter: SkinPresenter) {
+function installMuskAppearanceButton(scope: PreferenceStore, presenter: SkinPresenter) {
   let pending = false;
   const hookedNativeButtons = new Set<HTMLButtonElement>();
   const nativeClickHandlers = new Map<HTMLButtonElement, () => void>();
@@ -623,24 +598,24 @@ function installLiangAppearanceButton(scope: PreferenceStore, presenter: SkinPre
     const row = group?.querySelector<HTMLElement>(NATIVE_APPEARANCE_ROW);
     if (row === undefined || row === null) return;
 
-    let customButton = row.querySelector<HTMLButtonElement>(`.${LIANG_APPEARANCE_BUTTON}`);
+    let customButton = row.querySelector<HTMLButtonElement>(`.${MUSK_APPEARANCE_BUTTON}`);
     if (customButton === null) {
       customButton = document.createElement("button");
-      customButton.className = LIANG_APPEARANCE_BUTTON;
+      customButton.className = MUSK_APPEARANCE_BUTTON;
       customButton.type = "button";
       customButton.dataset.plugin = PACKAGE_ID;
-      customButton.setAttribute("aria-label", "滑动变祖");
+      customButton.setAttribute("aria-label", "马斯克皮肤");
 
       const icon = document.createElement("span");
-      icon.className = "liang-appearance-choice__icon";
+      icon.className = "musk-appearance-choice__icon";
       icon.setAttribute("aria-hidden", "true");
       icon.textContent = "◈";
 
       const label = document.createElement("span");
-      label.className = "liang-appearance-choice__label";
+      label.className = "musk-appearance-choice__label";
       label.textContent = document.documentElement.lang.toLowerCase().startsWith("en")
-        ? "Slider"
-        : "滑动变祖";
+        ? "Musk"
+        : "马斯克";
       customButton.append(icon, label);
       customButton.addEventListener("click", () => {
         if (pending || scope.getSnapshot().enabled) return;
@@ -658,35 +633,35 @@ function installLiangAppearanceButton(scope: PreferenceStore, presenter: SkinPre
     customButton.disabled = pending;
     customButton.setAttribute("aria-pressed", String(snapshot.enabled));
 
-    let bindingControl = group.querySelector<HTMLElement>(`.${LIANG_BINDING_CONTROL}`);
+    let bindingControl = group.querySelector<HTMLElement>(`.${MUSK_BINDING_CONTROL}`);
     if (!snapshot.enabled) {
       bindingControl?.remove();
       bindingControl = null;
     } else if (bindingControl === null) {
       bindingControl = document.createElement("label");
-      bindingControl.className = LIANG_BINDING_CONTROL;
+      bindingControl.className = MUSK_BINDING_CONTROL;
       bindingControl.dataset.plugin = PACKAGE_ID;
 
       const bindingCopy = document.createElement("span");
-      bindingCopy.className = "liang-appearance-binding__copy";
+      bindingCopy.className = "musk-appearance-binding__copy";
 
       const bindingLabel = document.createElement("span");
-      bindingLabel.className = "liang-appearance-binding__label";
+      bindingLabel.className = "musk-appearance-binding__label";
       const bindingText = document.documentElement.lang.toLowerCase().startsWith("en")
-        ? "Bind slider to reasoning level"
-        : "滑动变祖绑定思考等级";
+        ? "Bind Musk slider to reasoning level"
+        : "马斯克皮肤绑定思考等级";
       bindingLabel.textContent = bindingText;
 
       const bindingDescription = document.createElement("span");
-      bindingDescription.className = "liang-appearance-binding__description";
-      bindingDescription.id = "liang-appearance-binding-description";
+      bindingDescription.className = "musk-appearance-binding__description";
+      bindingDescription.id = "musk-appearance-binding-description";
       bindingDescription.textContent = document.documentElement.lang.toLowerCase().startsWith("en")
         ? "When off, the slider does not change the reasoning level."
         : "关闭之后滑块不联动思考等级";
       bindingCopy.append(bindingLabel, bindingDescription);
 
       const bindingInput = document.createElement("input");
-      bindingInput.className = LIANG_BINDING_INPUT;
+      bindingInput.className = MUSK_BINDING_INPUT;
       bindingInput.type = "checkbox";
       bindingInput.setAttribute("role", "switch");
       bindingInput.setAttribute("aria-label", bindingText);
@@ -700,7 +675,7 @@ function installLiangAppearanceButton(scope: PreferenceStore, presenter: SkinPre
     }
 
     if (bindingControl !== null) {
-      const bindingInput = bindingControl.querySelector<HTMLInputElement>(`.${LIANG_BINDING_INPUT}`);
+      const bindingInput = bindingControl.querySelector<HTMLInputElement>(`.${MUSK_BINDING_INPUT}`);
       if (bindingInput !== null) {
         bindingInput.checked = snapshot.bindEffort;
         bindingInput.setAttribute("aria-checked", String(snapshot.bindEffort));
@@ -736,8 +711,8 @@ function installLiangAppearanceButton(scope: PreferenceStore, presenter: SkinPre
     for (const [nativeButton, handleNativeClick] of nativeClickHandlers) {
       nativeButton.removeEventListener("click", handleNativeClick, { capture: true });
     }
-    document.querySelectorAll(`.${LIANG_APPEARANCE_BUTTON}`).forEach((button) => button.remove());
-    document.querySelectorAll(`.${LIANG_BINDING_CONTROL}`).forEach((control) => control.remove());
+    document.querySelectorAll(`.${MUSK_APPEARANCE_BUTTON}`).forEach((button) => button.remove());
+    document.querySelectorAll(`.${MUSK_BINDING_CONTROL}`).forEach((control) => control.remove());
   };
 }
 
@@ -796,16 +771,16 @@ export function apply(ctx: ClientContext) {
   style.dataset.plugin = PACKAGE_ID;
   style.textContent = styles;
   document.head.append(style);
-  ctx.effect(() => () => style.remove(), "liang-intensity-skin: scoped styles");
+  ctx.effect(() => () => style.remove(), "musk-intensity-skin: scoped styles");
 
   const scope = createPreferenceStore();
-  ctx.effect(() => () => scope.dispose(), "liang-intensity-skin: appearance preference");
+  ctx.effect(() => () => scope.dispose(), "musk-intensity-skin: appearance preference");
   const theme = ctx.get("theme") as ThemeService;
   const presenter = new SkinPresenter(scope, theme);
-  ctx.effect(() => () => presenter.dispose(), "liang-intensity-skin: backdrop presenter");
+  ctx.effect(() => () => presenter.dispose(), "musk-intensity-skin: backdrop presenter");
   ctx.effect(
-    () => installLiangAppearanceButton(scope, presenter),
-    "liang-intensity-skin: native appearance extension",
+    () => installMuskAppearanceButton(scope, presenter),
+    "musk-intensity-skin: native appearance extension",
   );
   ctx.effect(
     () => ctx.locale.register(LOCALE_NAMESPACE, {
@@ -814,20 +789,20 @@ export function apply(ctx: ClientContext) {
       "appearance.light": "浅色",
       "appearance.dark": "深色",
       "appearance.system": "跟随系统",
-      "appearance.liang": "滑动变祖",
+      "appearance.musk": "马斯克",
     },
     en: {
       "appearance.title": "Appearance",
       "appearance.light": "Light",
       "appearance.dark": "Dark",
       "appearance.system": "System",
-      "appearance.liang": "Slider",
+      "appearance.musk": "Musk",
     },
-    }), "liang-intensity-skin: settings locale");
+    }), "musk-intensity-skin: settings locale");
 
   ctx.slots.inject("conversation.input.right", () => ctx.slots.register({
     name: "conversation.input.right",
-    id: "liang-intensity-control",
+    id: "musk-intensity-control",
     order: 10,
     inject: (sessionId: string) => {
       const available = ctx.sessions.subagentAddress(sessionId) === undefined;
@@ -844,5 +819,5 @@ export function apply(ctx: ClientContext) {
           : Promise.resolve(false),
       };
     },
-  }, LiangEffortSlider));
+  }, MuskEffortSlider));
 }

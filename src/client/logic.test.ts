@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   frameForEffort,
   indicatorLabel,
-  liangRankForFrame,
+  muskRankForFrame,
   nearestEffortIndex,
   paletteForFrame,
   portraitBlendForLevel,
@@ -37,7 +37,7 @@ describe("滑动变祖 effort mapping", () => {
     expect(selectedEffortIndex(efforts)).toBe(-1);
   });
 
-  it("carries the original light-to-charcoal-to-gold stage mapping", () => {
+  it("keeps the native light shell and switches to the charcoal/red stage", () => {
     expect(paletteForFrame(0)).toMatchObject({ stage: 0, strength: 0 });
     expect(paletteForFrame(120)).toMatchObject({ stage: 0, level: 15 });
     expect(paletteForFrame(191)).toMatchObject({ stage: 0 });
@@ -45,7 +45,7 @@ describe("滑动变祖 effort mapping", () => {
     expect(paletteForFrame(239)).toMatchObject({ stage: 5 });
     expect(paletteForFrame(240)).toMatchObject({ stage: 5, strength: 1 });
     expect(paletteForFrame(0).accent).toBe("rgb(65 118 230)");
-    expect(paletteForFrame(240).accent).toBe("rgb(193 154 73)");
+    expect(paletteForFrame(240).accent).toBe("rgb(196 54 42)");
   });
 
   it("finds the nearest available portrait keys", () => {
@@ -55,13 +55,13 @@ describe("滑动变祖 effort mapping", () => {
     expect(portraitBlendForLevel(31, anchors)).toEqual({ lowerIndex: 7, upperIndex: 7, mix: 0 });
   });
 
-  it("labels continuous Liang ranks independently from model efforts", () => {
-    expect(liangRankForFrame(0)).toBe("小难梁");
-    expect(liangRankForFrame(48)).toBe("牢梁");
-    expect(liangRankForFrame(191)).toBe("梁圣");
-    expect(liangRankForFrame(192)).toBe("梁神");
-    expect(liangRankForFrame(240)).toBe("梁祖");
-    expect(indicatorLabel(240, efforts)).toBe("梁祖 · Max");
-    expect(indicatorLabel(119, efforts)).toBe("梁子 · High");
+  it("labels continuous Musk ranks independently from model efforts", () => {
+    expect(muskRankForFrame(0)).toBe("埃隆酱");
+    expect(muskRankForFrame(48)).toBe("马一龙");
+    expect(muskRankForFrame(96)).toBe("硅谷钢铁侠");
+    expect(muskRankForFrame(168)).toBe("马圣");
+    expect(muskRankForFrame(240)).toBe("马祖");
+    expect(indicatorLabel(240, efforts)).toBe("马祖 · Max");
+    expect(indicatorLabel(119, efforts)).toBe("硅谷钢铁侠 · High");
   });
 });

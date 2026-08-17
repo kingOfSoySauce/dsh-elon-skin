@@ -1,20 +1,20 @@
-.liang-skin-backdrop {
+.musk-skin-backdrop {
   position: fixed;
   z-index: 0;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  background: var(--liang-page, transparent);
+  background: var(--musk-page, transparent);
   opacity: 0;
   transition: opacity 220ms ease, background-color 180ms linear;
 }
 
-body[data-liang-skin="on"] .liang-skin-backdrop {
+body[data-musk-skin="on"] .musk-skin-backdrop {
   opacity: 1;
 }
 
-.liang-skin-backdrop video,
-.liang-skin-backdrop img {
+.musk-skin-backdrop video,
+.musk-skin-backdrop img {
   position: absolute;
   top: 50%;
   right: 0;
@@ -23,99 +23,99 @@ body[data-liang-skin="on"] .liang-skin-backdrop {
   height: 100vh;
   object-fit: cover;
   object-position: 50% 42%;
-  opacity: var(--liang-portrait-opacity, 0.45);
+  opacity: var(--musk-portrait-opacity, 0.45);
   transform: translateY(-50%);
   filter: none;
   mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 20%) 10%, black 30%, black 100%);
   transition: filter 180ms linear;
 }
 
-.liang-skin-backdrop img {
+.musk-skin-backdrop img {
   display: none;
 }
 
-.liang-skin-backdrop[data-media="sequence"] video,
-.liang-skin-backdrop[data-media="sequence"] .liang-skin-poster {
+.musk-skin-backdrop[data-media="sequence"] video,
+.musk-skin-backdrop[data-media="sequence"] .musk-skin-poster {
   display: none;
 }
 
-.liang-skin-backdrop[data-media="sequence"] .liang-skin-sequence-frame {
+.musk-skin-backdrop[data-media="sequence"] .musk-skin-sequence-frame {
   display: block;
-  opacity: var(--liang-portrait-opacity, 0.82);
+  opacity: var(--musk-portrait-opacity, 0.82);
 }
 
-.liang-skin-backdrop[data-media="video"] .liang-skin-sequence-frame,
-.liang-skin-backdrop[data-media="video"] .liang-skin-poster {
+.musk-skin-backdrop[data-media="video"] .musk-skin-sequence-frame,
+.musk-skin-backdrop[data-media="video"] .musk-skin-poster {
   display: none;
 }
 
-.liang-skin-backdrop[data-media="poster"] video,
-.liang-skin-backdrop[data-media="poster"] .liang-skin-sequence-frame {
+.musk-skin-backdrop[data-media="poster"] video,
+.musk-skin-backdrop[data-media="poster"] .musk-skin-sequence-frame {
   display: none;
 }
 
-.liang-skin-backdrop[data-media="poster"] .liang-skin-poster {
+.musk-skin-backdrop[data-media="poster"] .musk-skin-poster {
   display: block;
 }
 
-.liang-skin-backdrop[data-media="color"] video,
-.liang-skin-backdrop[data-media="color"] img {
+.musk-skin-backdrop[data-media="color"] video,
+.musk-skin-backdrop[data-media="color"] img {
   display: none;
 }
 
-.liang-skin-backdrop::after {
+.musk-skin-backdrop::after {
   position: absolute;
   inset: 0;
   content: "";
-  background: linear-gradient(90deg, var(--liang-page, transparent) 0 28%, transparent 57% 100%);
+  background: linear-gradient(90deg, var(--musk-page, transparent) 0 28%, transparent 57% 100%);
 }
 
-body[data-liang-skin="on"] {
-  --dsw-alias-bg-base: var(--liang-bg-base) !important;
-  --dsw-alias-bg-layer-1: var(--liang-layer-1) !important;
-  --dsw-alias-bg-layer-2: var(--liang-layer-2) !important;
-  --dsw-alias-bg-layer-3: var(--liang-layer-3) !important;
-  --dsw-specific-sidebar-fill: var(--liang-sidebar) !important;
-  --dsw-alias-label-primary: var(--liang-ink) !important;
-  --dsw-alias-label-primary-dimmed: var(--liang-ink) !important;
-  --dsw-alias-label-secondary: var(--liang-secondary) !important;
-  --dsw-alias-label-tertiary: var(--liang-tertiary) !important;
-  --dsw-alias-label-caption: var(--liang-tertiary) !important;
-  --dsw-alias-border-l1: var(--liang-border) !important;
-  --dsw-alias-border-l2-darkmode-thin: var(--liang-border) !important;
-  --dsw-alias-border-l2: var(--liang-border) !important;
-  --dsw-alias-border-l3: var(--liang-border) !important;
-  --dsw-alias-button-primary-fill: var(--liang-accent) !important;
-  --dsw-alias-button-primary-hover: var(--liang-accent-hover) !important;
-  --dsw-alias-button-info-fill: var(--liang-accent) !important;
-  --dsw-alias-button-info-hover: var(--liang-accent-hover) !important;
-  --dsw-alias-state-business-primary: var(--liang-accent) !important;
-  --dsw-alias-interactive-bg-hover: var(--liang-hover) !important;
-  --dsw-alias-interactive-bg-active: var(--liang-hover) !important;
-  --dsw-alias-button-elevated-fill: var(--liang-layer-1) !important;
-  --dsw-alias-button-floating-fill: var(--liang-layer-2) !important;
-  --dsw-alias-button-floating-hover: var(--liang-layer-3) !important;
-  --dsw-alias-interactive-bg-hover-solid: var(--liang-layer-2) !important;
-  --dsw-specific-bubble: var(--liang-layer-2) !important;
-  --dsw-specific-input-major: var(--liang-layer-1) !important;
-  --dsw-specific-menu: var(--liang-layer-3) !important;
-  --dsw-specific-selector: var(--liang-layer-2) !important;
-  --dsw-alias-markdown-citation: var(--liang-layer-2) !important;
-  --dsw-alias-markdown-code-block-banner: var(--liang-layer-1) !important;
-  --dsw-alias-markdown-code-block: var(--liang-layer-1) !important;
-  --dsw-alias-markdown-code-segment-selected: var(--liang-layer-2) !important;
-  --dsw-alias-markdown-code-segment-unselected: var(--liang-layer-1) !important;
-  --dsw-alias-markdown-inline-code: var(--liang-layer-2) !important;
-  --dsw-alias-markdown-placeholder: var(--liang-layer-1) !important;
-  --dsw-alias-markdown-tag: var(--liang-layer-2) !important;
-  background: var(--liang-page) !important;
+body[data-musk-skin="on"] {
+  --dsw-alias-bg-base: var(--musk-bg-base) !important;
+  --dsw-alias-bg-layer-1: var(--musk-layer-1) !important;
+  --dsw-alias-bg-layer-2: var(--musk-layer-2) !important;
+  --dsw-alias-bg-layer-3: var(--musk-layer-3) !important;
+  --dsw-specific-sidebar-fill: var(--musk-sidebar) !important;
+  --dsw-alias-label-primary: var(--musk-ink) !important;
+  --dsw-alias-label-primary-dimmed: var(--musk-ink) !important;
+  --dsw-alias-label-secondary: var(--musk-secondary) !important;
+  --dsw-alias-label-tertiary: var(--musk-tertiary) !important;
+  --dsw-alias-label-caption: var(--musk-tertiary) !important;
+  --dsw-alias-border-l1: var(--musk-border) !important;
+  --dsw-alias-border-l2-darkmode-thin: var(--musk-border) !important;
+  --dsw-alias-border-l2: var(--musk-border) !important;
+  --dsw-alias-border-l3: var(--musk-border) !important;
+  --dsw-alias-button-primary-fill: var(--musk-accent) !important;
+  --dsw-alias-button-primary-hover: var(--musk-accent-hover) !important;
+  --dsw-alias-button-info-fill: var(--musk-accent) !important;
+  --dsw-alias-button-info-hover: var(--musk-accent-hover) !important;
+  --dsw-alias-state-business-primary: var(--musk-accent) !important;
+  --dsw-alias-interactive-bg-hover: var(--musk-hover) !important;
+  --dsw-alias-interactive-bg-active: var(--musk-hover) !important;
+  --dsw-alias-button-elevated-fill: var(--musk-layer-1) !important;
+  --dsw-alias-button-floating-fill: var(--musk-layer-2) !important;
+  --dsw-alias-button-floating-hover: var(--musk-layer-3) !important;
+  --dsw-alias-interactive-bg-hover-solid: var(--musk-layer-2) !important;
+  --dsw-specific-bubble: var(--musk-layer-2) !important;
+  --dsw-specific-input-major: var(--musk-layer-1) !important;
+  --dsw-specific-menu: var(--musk-layer-3) !important;
+  --dsw-specific-selector: var(--musk-layer-2) !important;
+  --dsw-alias-markdown-citation: var(--musk-layer-2) !important;
+  --dsw-alias-markdown-code-block-banner: var(--musk-layer-1) !important;
+  --dsw-alias-markdown-code-block: var(--musk-layer-1) !important;
+  --dsw-alias-markdown-code-segment-selected: var(--musk-layer-2) !important;
+  --dsw-alias-markdown-code-segment-unselected: var(--musk-layer-1) !important;
+  --dsw-alias-markdown-inline-code: var(--musk-layer-2) !important;
+  --dsw-alias-markdown-placeholder: var(--musk-layer-1) !important;
+  --dsw-alias-markdown-tag: var(--musk-layer-2) !important;
+  background: var(--musk-page) !important;
 }
 
-body[data-liang-skin="on"]:is(
-  [data-liang-stage="0"],
-  [data-liang-stage="1"],
-  [data-liang-stage="2"],
-  [data-liang-stage="3"]
+body[data-musk-skin="on"]:is(
+  [data-musk-stage="0"],
+  [data-musk-stage="1"],
+  [data-musk-stage="2"],
+  [data-musk-stage="3"]
 ) {
   --dsw-alias-brand-primary-new-colorprimary-new-color: rgb(65 118 230) !important;
   --dsw-alias-brand-primary: rgb(15 17 21) !important;
@@ -136,205 +136,205 @@ body[data-liang-skin="on"]:is(
   --dsw-specific-selector: rgb(245 246 247) !important;
 }
 
-body[data-liang-skin="on"][data-liang-stage="5"] {
-  --dsw-alias-brand-primary-new-colorprimary-new-color: #c19a49 !important;
-  --dsw-alias-brand-primary: #c19a49 !important;
-  --dsw-alias-brand-text: #d5b56e !important;
-  --dsw-alias-button-info-fill: #c19a49 !important;
-  --dsw-alias-button-info-hover: #d5b56e !important;
-  --dsw-alias-state-business-primary: #c19a49 !important;
-  --dsw-alias-bg-module-platform: var(--liang-layer-3) !important;
-  --dsw-specific-sidebar-nav-item-active: var(--liang-layer-3) !important;
-  --dsw-specific-sidebar-nav-item-hover: var(--liang-hover) !important;
+body[data-musk-skin="on"][data-musk-stage="5"] {
+  --dsw-alias-brand-primary-new-colorprimary-new-color: #c4362a !important;
+  --dsw-alias-brand-primary: #c4362a !important;
+  --dsw-alias-brand-text: #ff8a78 !important;
+  --dsw-alias-button-info-fill: #c4362a !important;
+  --dsw-alias-button-info-hover: #ff8a78 !important;
+  --dsw-alias-state-business-primary: #c4362a !important;
+  --dsw-alias-bg-module-platform: var(--musk-layer-3) !important;
+  --dsw-specific-sidebar-nav-item-active: var(--musk-layer-3) !important;
+  --dsw-specific-sidebar-nav-item-hover: var(--musk-hover) !important;
 }
 
 /* The low-intensity skin is light by default, but it must not turn a dark
    Harness document into a light surface. Keep the skin's portrait progression
    while switching the shared UI layers back to a readable charcoal palette. */
-body[data-liang-skin="on"][data-ds-dark-theme]:is(
-  [data-liang-stage="0"],
-  [data-liang-stage="1"],
-  [data-liang-stage="2"],
-  [data-liang-stage="3"]
+body[data-musk-skin="on"][data-ds-dark-theme]:is(
+  [data-musk-stage="0"],
+  [data-musk-stage="1"],
+  [data-musk-stage="2"],
+  [data-musk-stage="3"]
 ) {
-  --liang-page: rgb(17 17 17) !important;
-  --liang-bg-base: rgb(17 17 17 / 42%) !important;
-  --liang-layer-1: rgb(30 27 25 / 94%) !important;
-  --liang-layer-2: rgb(41 35 30 / 96%) !important;
-  --liang-layer-3: rgb(41 35 30 / 99%) !important;
-  --liang-sidebar: rgb(23 20 18 / 96%) !important;
-  --liang-ink: rgb(244 241 232) !important;
-  --liang-secondary: rgb(184 180 169) !important;
-  --liang-tertiary: rgb(137 134 126) !important;
-  --liang-border: rgb(244 241 232 / 15%) !important;
-  --liang-hover: rgb(244 241 232 / 9%) !important;
-  --dsw-alias-brand-primary: var(--liang-accent) !important;
-  --dsw-alias-brand-text: var(--liang-accent) !important;
-  --dsw-alias-button-primary-fill: var(--liang-accent) !important;
-  --dsw-alias-button-primary-hover: var(--liang-accent-hover) !important;
-  --dsw-alias-button-info-fill: var(--liang-accent) !important;
-  --dsw-alias-button-info-hover: var(--liang-accent-hover) !important;
-  --dsw-alias-state-business-primary: var(--liang-accent) !important;
-  --dsw-alias-button-elevated-fill: var(--liang-layer-1) !important;
-  --dsw-alias-button-floating-fill: var(--liang-layer-2) !important;
-  --dsw-alias-button-floating-hover: var(--liang-layer-3) !important;
-  --dsw-alias-interactive-bg-hover-solid: var(--liang-layer-2) !important;
-  --dsw-specific-bubble: var(--liang-layer-2) !important;
-  --dsw-specific-input-major: var(--liang-layer-1) !important;
-  --dsw-specific-menu: var(--liang-layer-3) !important;
-  --dsw-specific-selector: var(--liang-layer-2) !important;
-  background: var(--liang-page) !important;
+  --musk-page: rgb(17 17 17) !important;
+  --musk-bg-base: rgb(17 17 17 / 42%) !important;
+  --musk-layer-1: rgb(30 27 25 / 94%) !important;
+  --musk-layer-2: rgb(41 35 30 / 96%) !important;
+  --musk-layer-3: rgb(41 35 30 / 99%) !important;
+  --musk-sidebar: rgb(23 20 18 / 96%) !important;
+  --musk-ink: rgb(244 241 232) !important;
+  --musk-secondary: rgb(184 180 169) !important;
+  --musk-tertiary: rgb(137 134 126) !important;
+  --musk-border: rgb(244 241 232 / 15%) !important;
+  --musk-hover: rgb(244 241 232 / 9%) !important;
+  --dsw-alias-brand-primary: var(--musk-accent) !important;
+  --dsw-alias-brand-text: var(--musk-accent) !important;
+  --dsw-alias-button-primary-fill: var(--musk-accent) !important;
+  --dsw-alias-button-primary-hover: var(--musk-accent-hover) !important;
+  --dsw-alias-button-info-fill: var(--musk-accent) !important;
+  --dsw-alias-button-info-hover: var(--musk-accent-hover) !important;
+  --dsw-alias-state-business-primary: var(--musk-accent) !important;
+  --dsw-alias-button-elevated-fill: var(--musk-layer-1) !important;
+  --dsw-alias-button-floating-fill: var(--musk-layer-2) !important;
+  --dsw-alias-button-floating-hover: var(--musk-layer-3) !important;
+  --dsw-alias-interactive-bg-hover-solid: var(--musk-layer-2) !important;
+  --dsw-specific-bubble: var(--musk-layer-2) !important;
+  --dsw-specific-input-major: var(--musk-layer-1) !important;
+  --dsw-specific-menu: var(--musk-layer-3) !important;
+  --dsw-specific-selector: var(--musk-layer-2) !important;
+  background: var(--musk-page) !important;
 }
 
-body[data-liang-skin="on"][data-ds-dark-theme]:is(
-  [data-liang-stage="0"],
-  [data-liang-stage="1"],
-  [data-liang-stage="2"],
-  [data-liang-stage="3"]
-) .liang-skin-backdrop {
-  background: var(--liang-page) !important;
+body[data-musk-skin="on"][data-ds-dark-theme]:is(
+  [data-musk-stage="0"],
+  [data-musk-stage="1"],
+  [data-musk-stage="2"],
+  [data-musk-stage="3"]
+) .musk-skin-backdrop {
+  background: var(--musk-page) !important;
 }
 
-body[data-liang-skin="on"][data-ds-dark-theme]:is(
-  [data-liang-stage="0"],
-  [data-liang-stage="1"],
-  [data-liang-stage="2"],
-  [data-liang-stage="3"]
-) .liang-skin-backdrop::after {
-  background: linear-gradient(90deg, var(--liang-page) 0 28%, transparent 57% 100%);
+body[data-musk-skin="on"][data-ds-dark-theme]:is(
+  [data-musk-stage="0"],
+  [data-musk-stage="1"],
+  [data-musk-stage="2"],
+  [data-musk-stage="3"]
+) .musk-skin-backdrop::after {
+  background: linear-gradient(90deg, var(--musk-page) 0 28%, transparent 57% 100%);
 }
 
 /* The host renders the running-turn label as a clipped blue text gradient.
    Retarget only that gradient's color tokens in the custom dark skin; keep
    the host's text clipping and shimmer behavior, and leave light mode alone. */
-body[data-liang-skin="on"][data-liang-stage="5"] [class*="_turnStatus"] {
-  --dsw-static-deepseek-500: #c19a49 !important;
-  --dsw-static-deepseek-200: #d5b56e !important;
+body[data-musk-skin="on"][data-musk-stage="5"] [class*="_turnStatus"] {
+  --dsw-static-deepseek-500: #c4362a !important;
+  --dsw-static-deepseek-200: #ff8a78 !important;
 }
 
-body[data-liang-skin="on"][data-liang-stage="5"] [class*="_turnStatusClock"] {
-  color: #c19a49 !important;
-  -webkit-text-fill-color: #c19a49 !important;
+body[data-musk-skin="on"][data-musk-stage="5"] [class*="_turnStatusClock"] {
+  color: #c4362a !important;
+  -webkit-text-fill-color: #c4362a !important;
 }
 
 /* Preserve the wordmark badge contrast in the low-intensity shell. */
-body[data-liang-skin="on"]:is(
-  [data-liang-stage="0"],
-  [data-liang-stage="1"],
-  [data-liang-stage="2"],
-  [data-liang-stage="3"]
+body[data-musk-skin="on"]:is(
+  [data-musk-stage="0"],
+  [data-musk-stage="1"],
+  [data-musk-stage="2"],
+  [data-musk-stage="3"]
 ) button[aria-label="新建会话"] svg[viewBox="0 0 182 24"] > rect[width="52"] {
   fill: rgb(15 17 21) !important;
 }
 
-body[data-liang-skin="on"]:is(
-  [data-liang-stage="0"],
-  [data-liang-stage="1"],
-  [data-liang-stage="2"],
-  [data-liang-stage="3"]
+body[data-musk-skin="on"]:is(
+  [data-musk-stage="0"],
+  [data-musk-stage="1"],
+  [data-musk-stage="2"],
+  [data-musk-stage="3"]
 ) button[aria-label="新建会话"] svg[viewBox="0 0 182 24"] > g[clip-path*="badge"] path {
   fill: rgb(249 250 251) !important;
 }
 
-body[data-liang-skin="on"][data-liang-stage="5"] button[aria-label="新建会话"] svg[viewBox="0 0 182 24"] > rect[width="52"] {
-  fill: #c19a49 !important;
+body[data-musk-skin="on"][data-musk-stage="5"] button[aria-label="新建会话"] svg[viewBox="0 0 182 24"] > rect[width="52"] {
+  fill: #c4362a !important;
 }
 
-body[data-liang-skin="on"][data-liang-stage="5"] button[aria-label="新建会话"] svg[viewBox="0 0 182 24"] > g[clip-path*="badge"] path {
+body[data-musk-skin="on"][data-musk-stage="5"] button[aria-label="新建会话"] svg[viewBox="0 0 182 24"] > g[clip-path*="badge"] path {
   fill: #171816 !important;
 }
 
-body[data-liang-skin="on"][data-liang-stage="5"] [aria-label^="选择模型"] > span:nth-of-type(2) {
-  color: #d5b56e !important;
+body[data-musk-skin="on"][data-musk-stage="5"] [aria-label^="选择模型"] > span:nth-of-type(2) {
+  color: #ff8a78 !important;
 }
 
-body[data-liang-skin="on"][data-liang-stage="5"] [class*="heroGlow"] ellipse {
-  fill: #c19a49 !important;
+body[data-musk-skin="on"][data-musk-stage="5"] [class*="heroGlow"] ellipse {
+  fill: #c4362a !important;
   fill-opacity: 0.16 !important;
 }
 
-body[data-liang-skin="on"][data-liang-stage="5"] span[class*="_previewBadge"] {
+body[data-musk-skin="on"][data-musk-stage="5"] span[class*="_previewBadge"] {
   color: #171816 !important;
-  background: #c19a49 !important;
+  background: #c4362a !important;
 }
 
-body[data-liang-skin="on"][data-liang-stage="5"] button[aria-label="发送消息"] {
+body[data-musk-skin="on"][data-musk-stage="5"] button[aria-label="发送消息"] {
   color: #171816 !important;
 }
 
-body[data-liang-skin="on"][data-liang-stage="5"] button[aria-label="发送消息"]:disabled {
+body[data-musk-skin="on"][data-musk-stage="5"] button[aria-label="发送消息"]:disabled {
   opacity: 0.62;
 }
 
-body[data-liang-skin="on"]:is(
-  [data-liang-stage="0"],
-  [data-liang-stage="1"],
-  [data-liang-stage="2"],
-  [data-liang-stage="3"]
+body[data-musk-skin="on"]:is(
+  [data-musk-stage="0"],
+  [data-musk-stage="1"],
+  [data-musk-stage="2"],
+  [data-musk-stage="3"]
 ) button[aria-label="发送消息"] {
   color: #fff !important;
 }
 
-body[data-liang-skin="on"]:is(
-  [data-liang-stage="0"],
-  [data-liang-stage="1"],
-  [data-liang-stage="2"],
-  [data-liang-stage="3"]
+body[data-musk-skin="on"]:is(
+  [data-musk-stage="0"],
+  [data-musk-stage="1"],
+  [data-musk-stage="2"],
+  [data-musk-stage="3"]
 ) button[aria-label="发送消息"]:disabled {
   color: rgb(255 255 255 / 92%) !important;
   background: rgb(65 118 230 / 42%) !important;
   opacity: 1;
 }
 
-body[data-liang-skin="on"] > #root {
+body[data-musk-skin="on"] > #root {
   position: relative;
   z-index: 1;
   background: transparent !important;
 }
 
-body[data-liang-skin="on"] button,
-body[data-liang-skin="on"] input,
-body[data-liang-skin="on"] textarea {
+body[data-musk-skin="on"] button,
+body[data-musk-skin="on"] input,
+body[data-musk-skin="on"] textarea {
   transition: color 160ms linear, background-color 160ms linear, border-color 160ms linear;
 }
 
 /* The composer card has a native theme-mode fill, so keep its surface and
-   readable ink aligned with the active Liang palette. */
-body[data-liang-skin="on"]:is(
-  [data-liang-stage="0"],
-  [data-liang-stage="1"],
-  [data-liang-stage="2"],
-  [data-liang-stage="3"]
+   readable ink aligned with the active Musk palette. */
+body[data-musk-skin="on"]:is(
+  [data-musk-stage="0"],
+  [data-musk-stage="1"],
+  [data-musk-stage="2"],
+  [data-musk-stage="3"]
 ) [data-composer-card="true"] {
-  border-color: var(--liang-border) !important;
-  color: var(--liang-ink) !important;
-  background: var(--liang-layer-1) !important;
+  border-color: var(--musk-border) !important;
+  color: var(--musk-ink) !important;
+  background: var(--musk-layer-1) !important;
   box-shadow: 0 8px 28px rgb(20 22 20 / 8%);
 }
 
-body[data-liang-skin="on"]:is(
-  [data-liang-stage="0"],
-  [data-liang-stage="1"],
-  [data-liang-stage="2"],
-  [data-liang-stage="3"]
+body[data-musk-skin="on"]:is(
+  [data-musk-stage="0"],
+  [data-musk-stage="1"],
+  [data-musk-stage="2"],
+  [data-musk-stage="3"]
 ) [data-composer-card="true"] :is(textarea, button, [data-input-mirror="true"]) {
-  color: var(--liang-ink) !important;
-  caret-color: var(--liang-accent) !important;
+  color: var(--musk-ink) !important;
+  caret-color: var(--musk-accent) !important;
 }
 
-body[data-liang-skin="on"]:is(
-  [data-liang-stage="0"],
-  [data-liang-stage="1"],
-  [data-liang-stage="2"],
-  [data-liang-stage="3"]
+body[data-musk-skin="on"]:is(
+  [data-musk-stage="0"],
+  [data-musk-stage="1"],
+  [data-musk-stage="2"],
+  [data-musk-stage="3"]
 ) [data-composer-card="true"] textarea::placeholder {
-  color: var(--liang-tertiary) !important;
+  color: var(--musk-tertiary) !important;
   opacity: 1;
 }
 
-.liang-effort-control {
-  --liang-control-accent: var(--dsw-alias-brand-primary-new-colorprimary-new-color, #4176e6);
-  --liang-control-rail: var(--dsw-alias-border-l3, rgb(0 0 0 / 16%));
+.musk-effort-control {
+  --musk-control-accent: var(--dsw-alias-brand-primary-new-colorprimary-new-color, #4176e6);
+  --musk-control-rail: var(--dsw-alias-border-l3, rgb(0 0 0 / 16%));
   position: relative;
   display: flex;
   width: 124px;
@@ -344,40 +344,40 @@ body[data-liang-skin="on"]:is(
   overflow: visible;
 }
 
-body[data-liang-skin="on"] .liang-effort-control {
-  --liang-control-accent: var(--liang-secondary);
-  --liang-control-rail: color-mix(in srgb, var(--liang-secondary) 28%, transparent);
+body[data-musk-skin="on"] .musk-effort-control {
+  --musk-control-accent: var(--musk-secondary);
+  --musk-control-rail: color-mix(in srgb, var(--musk-secondary) 28%, transparent);
 }
 
-.liang-effort-control__ticks {
+.musk-effort-control__ticks {
   position: absolute;
   z-index: 0;
   inset: 0 10px;
   pointer-events: none;
 }
 
-.liang-effort-control__ticks::before {
+.musk-effort-control__ticks::before {
   position: absolute;
   top: 50%;
   right: 0;
   left: 0;
   height: 1px;
   content: "";
-  background: var(--liang-control-rail);
+  background: var(--musk-control-rail);
   transform: translateY(-50%);
 }
 
-.liang-effort-control__tooltip {
+.musk-effort-control__tooltip {
   position: absolute;
   z-index: 4;
   bottom: calc(100% + 7px);
-  left: calc(10px + (100% - 20px) * var(--liang-slider-ratio));
+  left: calc(10px + (100% - 20px) * var(--musk-slider-ratio));
   min-width: max-content;
   padding: 5px 8px;
-  border: 1px solid var(--liang-border, rgb(0 0 0 / 12%));
+  border: 1px solid var(--musk-border, rgb(0 0 0 / 12%));
   border-radius: 7px;
-  color: var(--liang-ink, #171816);
-  background: var(--liang-layer-1, #fff);
+  color: var(--musk-ink, #171816);
+  background: var(--musk-layer-1, #fff);
   box-shadow: 0 5px 16px rgb(0 0 0 / 16%);
   font-size: 11px;
   font-weight: 600;
@@ -388,7 +388,7 @@ body[data-liang-skin="on"] .liang-effort-control {
   white-space: nowrap;
 }
 
-.liang-effort-control__tooltip::after {
+.musk-effort-control__tooltip::after {
   position: absolute;
   top: 100%;
   left: 50%;
@@ -399,17 +399,17 @@ body[data-liang-skin="on"] .liang-effort-control {
   transform: translate(-50%, -4px) rotate(45deg);
 }
 
-.liang-effort-control__tick {
+.musk-effort-control__tick {
   position: absolute;
   top: 50%;
   width: 1px;
   height: 7px;
-  background: var(--liang-control-accent);
+  background: var(--musk-control-accent);
   opacity: 0.42;
   transform: translate(-50%, -50%);
 }
 
-.liang-effort-control__range {
+.musk-effort-control__range {
   position: relative;
   z-index: 1;
   width: calc(100% - 7px);
@@ -421,63 +421,63 @@ body[data-liang-skin="on"] .liang-effort-control {
   touch-action: pan-y;
 }
 
-.liang-effort-control__range:disabled {
+.musk-effort-control__range:disabled {
   cursor: progress;
   opacity: 0.58;
 }
 
-.liang-effort-control__range::-webkit-slider-runnable-track {
+.musk-effort-control__range::-webkit-slider-runnable-track {
   height: 1px;
   border-radius: 1px;
   background: transparent;
 }
 
-.liang-effort-control__range::-webkit-slider-thumb {
+.musk-effort-control__range::-webkit-slider-thumb {
   width: 13px;
   height: 13px;
   margin-top: -6px;
-  border: 1.5px solid color-mix(in srgb, var(--liang-control-accent) 72%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--musk-control-accent) 72%, transparent);
   border-radius: 50%;
   appearance: none;
-  background: radial-gradient(circle, var(--liang-control-accent) 0 2px, color-mix(in srgb, var(--liang-control-accent) 22%, var(--dsw-alias-bg-layer-1, #fff)) 2.5px);
+  background: radial-gradient(circle, var(--musk-control-accent) 0 2px, color-mix(in srgb, var(--musk-control-accent) 22%, var(--dsw-alias-bg-layer-1, #fff)) 2.5px);
   box-shadow: 0 1px 4px rgb(0 0 0 / 14%);
 }
 
-body[data-liang-skin="on"] .liang-effort-control__range::-webkit-slider-thumb {
+body[data-musk-skin="on"] .musk-effort-control__range::-webkit-slider-thumb {
   width: 13px;
   height: 13px;
   margin-top: -6px;
-  border-color: color-mix(in srgb, var(--liang-control-accent) 72%, transparent);
-  background: radial-gradient(circle, var(--liang-control-accent) 0 2px, color-mix(in srgb, var(--liang-control-accent) 22%, var(--liang-layer-1)) 2.5px);
+  border-color: color-mix(in srgb, var(--musk-control-accent) 72%, transparent);
+  background: radial-gradient(circle, var(--musk-control-accent) 0 2px, color-mix(in srgb, var(--musk-control-accent) 22%, var(--musk-layer-1)) 2.5px);
 }
 
-.liang-effort-control__range::-moz-range-track {
+.musk-effort-control__range::-moz-range-track {
   height: 1px;
   background: transparent;
 }
 
-.liang-effort-control__range::-moz-range-progress {
+.musk-effort-control__range::-moz-range-progress {
   height: 1px;
   background: transparent;
 }
 
-.liang-effort-control__range::-moz-range-thumb {
+.musk-effort-control__range::-moz-range-thumb {
   width: 11px;
   height: 11px;
-  border: 1.5px solid color-mix(in srgb, var(--liang-control-accent) 72%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--musk-control-accent) 72%, transparent);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--liang-control-accent) 24%, var(--dsw-alias-bg-layer-1, #fff));
+  background: color-mix(in srgb, var(--musk-control-accent) 24%, var(--dsw-alias-bg-layer-1, #fff));
 }
 
-.liang-effort-control__range:focus-visible {
+.musk-effort-control__range:focus-visible {
   outline: none;
 }
 
-.liang-effort-control[data-state="error"] {
-  --liang-control-accent: var(--dsw-alias-state-error-primary, #e43c3c);
+.musk-effort-control[data-state="error"] {
+  --musk-control-accent: var(--dsw-alias-state-error-primary, #e43c3c);
 }
 
-.liang-appearance-choice {
+.musk-appearance-choice {
   box-sizing: border-box;
   border: 1px solid var(--dsw-alias-border-l2);
   flex: 180px;
@@ -496,21 +496,21 @@ body[data-liang-skin="on"] .liang-effort-control__range::-webkit-slider-thumb {
   display: flex;
 }
 
-[class*="_8HJdBW_cubeRow"]:has(.liang-appearance-choice) {
+[class*="_8HJdBW_cubeRow"]:has(.musk-appearance-choice) {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.liang-appearance-choice:hover:not([aria-pressed="true"]) {
+.musk-appearance-choice:hover:not([aria-pressed="true"]) {
   background: var(--dsw-alias-interactive-bg-hover);
 }
 
-.liang-appearance-choice[aria-pressed="true"] {
+.musk-appearance-choice[aria-pressed="true"] {
   border-color: var(--dsw-static-neutral-bluish-400);
   background: var(--dsw-alias-bg-module-platform);
 }
 
-.liang-appearance-choice__icon {
+.musk-appearance-choice__icon {
   display: block;
   flex: 0 0 16px;
   width: 16px;
@@ -520,18 +520,18 @@ body[data-liang-skin="on"] .liang-effort-control__range::-webkit-slider-thumb {
   line-height: 16px;
 }
 
-.liang-appearance-choice__label {
+.musk-appearance-choice__label {
   display: block;
 }
 
 /* Keep the host's three theme cubes untouched. These rules only style the
    fourth button that is appended to the host cube row. */
-.liang-appearance-choice:disabled {
+.musk-appearance-choice:disabled {
   cursor: progress;
   opacity: 0.7;
 }
 
-.liang-appearance-binding {
+.musk-appearance-binding {
   box-sizing: border-box;
   display: flex;
   width: 100%;
@@ -547,7 +547,7 @@ body[data-liang-skin="on"] .liang-effort-control__range::-webkit-slider-thumb {
   cursor: pointer;
 }
 
-.liang-appearance-binding__label {
+.musk-appearance-binding__label {
   display: block;
   min-width: 0;
   overflow: hidden;
@@ -555,14 +555,14 @@ body[data-liang-skin="on"] .liang-effort-control__range::-webkit-slider-thumb {
   white-space: nowrap;
 }
 
-.liang-appearance-binding__copy {
+.musk-appearance-binding__copy {
   display: flex;
   min-width: 0;
   flex-direction: column;
   gap: 1px;
 }
 
-.liang-appearance-binding__description {
+.musk-appearance-binding__description {
   display: block;
   overflow: hidden;
   color: var(--dsw-alias-label-secondary);
@@ -572,7 +572,7 @@ body[data-liang-skin="on"] .liang-effort-control__range::-webkit-slider-thumb {
   white-space: nowrap;
 }
 
-.liang-appearance-binding__input {
+.musk-appearance-binding__input {
   position: relative;
   flex: 0 0 36px;
   width: 36px;
@@ -586,7 +586,7 @@ body[data-liang-skin="on"] .liang-effort-control__range::-webkit-slider-thumb {
   background: var(--dsw-alias-interactive-bg-hover, var(--dsw-alias-bg-module-platform));
 }
 
-.liang-appearance-binding__input::before {
+.musk-appearance-binding__input::before {
   position: absolute;
   top: 2px;
   left: 2px;
@@ -599,46 +599,46 @@ body[data-liang-skin="on"] .liang-effort-control__range::-webkit-slider-thumb {
   transition: transform 160ms ease, background-color 160ms ease;
 }
 
-.liang-appearance-binding__input:checked {
+.musk-appearance-binding__input:checked {
   border-color: var(--dsw-static-neutral-bluish-400);
   background: var(--dsw-static-neutral-bluish-400);
 }
 
-.liang-appearance-binding__input:checked::before {
+.musk-appearance-binding__input:checked::before {
   background: var(--dsw-alias-bg-layer-1, #fff);
   transform: translateX(16px);
 }
 
-.liang-appearance-binding__input:focus-visible {
+.musk-appearance-binding__input:focus-visible {
   box-shadow: 0 0 0 2px var(--dsw-alias-interactive-bg-hover);
 }
 
-.liang-appearance-binding__input:disabled {
+.musk-appearance-binding__input:disabled {
   cursor: progress;
   opacity: 0.7;
 }
 
 @media (max-width: 760px) {
-  .liang-effort-control {
+  .musk-effort-control {
     width: 92px;
   }
 
-  .liang-skin-backdrop video,
-  .liang-skin-backdrop img {
+  .musk-skin-backdrop video,
+  .musk-skin-backdrop img {
     right: -18vw;
     width: 92vw;
-    opacity: calc(var(--liang-portrait-opacity, 0.45) * 0.72);
+    opacity: calc(var(--musk-portrait-opacity, 0.45) * 0.72);
   }
 
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .liang-skin-backdrop,
-  .liang-skin-backdrop video,
-  .liang-skin-backdrop img,
-  body[data-liang-skin="on"] button,
-  body[data-liang-skin="on"] input,
-  body[data-liang-skin="on"] textarea {
+  .musk-skin-backdrop,
+  .musk-skin-backdrop video,
+  .musk-skin-backdrop img,
+  body[data-musk-skin="on"] button,
+  body[data-musk-skin="on"] input,
+  body[data-musk-skin="on"] textarea {
     transition: none;
   }
 }

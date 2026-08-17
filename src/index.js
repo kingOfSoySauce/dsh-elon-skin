@@ -4,37 +4,25 @@ import { parseSingleRange } from "./range.js";
 
 export { parseSingleRange } from "./range.js";
 
-export const PACKAGE_ID = "dsh-client-liang-intensity-skin";
-export const SETTINGS_NAMESPACE = "liang-intensity-skin";
+export const PACKAGE_ID = "dsh-client-musk-intensity-skin";
+export const SETTINGS_NAMESPACE = "musk-intensity-skin";
 export const ASSET_PREFIX = `/plugins/${PACKAGE_ID}/assets/`;
 
 const ASSET_SPECS = [
-  ["liang-evolution.webm", "video/webm"],
-  ["liang-evolution.mp4", "video/mp4"],
-  ["liang-poster.png", "image/png"],
+  ["musk-poster.png", "image/png"],
   ["portrait-source-v2/stage-00.png", "image/png"],
-  ["portrait-source-v2/level-01.png", "image/png"],
   ["portrait-source-v2/level-03.png", "image/png"],
-  ["portrait-source-v2/level-04.png", "image/png"],
   ["portrait-source-v2/stage-06.png", "image/png"],
-  ["portrait-source-v2/level-07.png", "image/png"],
   ["portrait-source-v2/level-09.png", "image/png"],
-  ["portrait-source-v2/level-10.png", "image/png"],
+  ["portrait-source-v2/level-11.png", "image/png"],
   ["portrait-source-v2/stage-12.png", "image/png"],
-  ["portrait-source-v2/level-13.png", "image/png"],
-  ["portrait-source-v2/level-14.png", "image/png"],
-  ["portrait-source-v2/bridge-15.png", "image/png"],
-  ["portrait-source-v2/level-16.png", "image/png"],
+  ["portrait-source-v2/level-15.png", "image/png"],
   ["portrait-source-v2/level-17.png", "image/png"],
-  ["portrait-source-v2/stage-18.png", "image/png"],
   ["portrait-source-v2/level-19.png", "image/png"],
-  ["portrait-source-v2/level-21.png", "image/png"],
-  ["portrait-source-v2/level-22.png", "image/png"],
-  ["portrait-source-v2/stage-24.png", "image/png"],
+  ["portrait-source-v2/stage-21.png", "image/png"],
+  ["portrait-source-v2/level-23.png", "image/png"],
   ["portrait-source-v2/level-25.png", "image/png"],
-  ["portrait-source-v2/bridge-27.png", "image/png"],
   ["portrait-source-v2/level-28.png", "image/png"],
-  ["portrait-source-v2/level-29.png", "image/png"],
   ["portrait-source-v2/stage-30.png", "image/png"],
 ];
 
@@ -158,5 +146,5 @@ export function apply(ctx) {
       for (const stream of activeStreams) stream.destroy();
       activeStreams.clear();
     };
-  }, "liang-intensity-skin: static media route");
+  }, "musk-intensity-skin: static media route");
 }
