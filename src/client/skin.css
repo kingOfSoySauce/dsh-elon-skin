@@ -75,7 +75,12 @@ body[data-musk-skin="on"] {
   --dsw-alias-bg-layer-1: var(--musk-layer-1) !important;
   --dsw-alias-bg-layer-2: var(--musk-layer-2) !important;
   --dsw-alias-bg-layer-3: var(--musk-layer-3) !important;
+  --dsw-alias-bg-overlay: var(--musk-layer-2) !important;
+  --dsw-alias-bg-module-platform: var(--musk-layer-3) !important;
+  --dsw-alias-bg-multi-select: var(--musk-layer-2) !important;
   --dsw-specific-sidebar-fill: var(--musk-sidebar) !important;
+  --dsw-specific-sidebar-nav-item-active: var(--musk-layer-3) !important;
+  --dsw-specific-sidebar-nav-item-hover: var(--musk-hover) !important;
   --dsw-alias-label-primary: var(--musk-ink) !important;
   --dsw-alias-label-primary-dimmed: var(--musk-ink) !important;
   --dsw-alias-label-secondary: var(--musk-secondary) !important;
@@ -109,6 +114,18 @@ body[data-musk-skin="on"] {
   --dsw-alias-markdown-placeholder: var(--musk-layer-1) !important;
   --dsw-alias-markdown-tag: var(--musk-layer-2) !important;
   background: var(--musk-page) !important;
+}
+
+/* The settings panel is a fixed portal. Bind its surfaces explicitly so it
+   cannot retain a previous skin's module/background colors between skins. */
+body[data-musk-skin="on"] [class*="VOzbGW_panel"],
+body[data-musk-skin="on"] [class*="VOzbGW_content"],
+body[data-musk-skin="on"] [class*="VOzbGW_options"] {
+  background: var(--musk-layer-2) !important;
+}
+
+body[data-musk-skin="on"] [class*="VOzbGW_nav"] {
+  background: var(--musk-sidebar) !important;
 }
 
 body[data-musk-skin="on"]:is(
