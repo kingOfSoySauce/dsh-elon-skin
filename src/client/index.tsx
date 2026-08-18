@@ -31,15 +31,18 @@ const BIND_EFFORT_KEY = "dsh-musk-intensity-skin.bind-effort";
 const PORTRAIT_ANCHORS = [
   { level: 0, file: "stage-00.png" },
   { level: 3, file: "level-03.png" },
+  { level: 4.5, file: "transition-03-06.png" },
   { level: 6, file: "stage-06.png" },
   { level: 9, file: "level-09.png" },
   { level: 11, file: "level-11.png" },
   { level: 12, file: "stage-12.png" },
   { level: 15, file: "level-15.png" },
+  { level: 16, file: "transition-15-17.png" },
   { level: 17, file: "level-17.png" },
   { level: 19, file: "level-19.png" },
   { level: 21, file: "stage-21.png" },
   { level: 23, file: "level-23.png" },
+  { level: 24, file: "transition-23-25.png" },
   { level: 25, file: "level-25.png" },
   { level: 28, file: "level-28.png" },
   { level: 30, file: "stage-30.png" },
@@ -605,7 +608,7 @@ function installMuskAppearanceButton(scope: PreferenceStore, presenter: SkinPres
       customButton.className = MUSK_APPEARANCE_BUTTON;
       customButton.type = "button";
       customButton.dataset.plugin = PACKAGE_ID;
-      customButton.setAttribute("aria-label", "马斯克皮肤");
+      customButton.setAttribute("aria-label", "滑动变祖 · 马圣皮肤");
 
       const icon = document.createElement("span");
       icon.className = "musk-appearance-choice__icon";
@@ -616,7 +619,7 @@ function installMuskAppearanceButton(scope: PreferenceStore, presenter: SkinPres
       label.className = "musk-appearance-choice__label";
       label.textContent = document.documentElement.lang.toLowerCase().startsWith("en")
         ? "Musk"
-        : "马斯克";
+        : "滑动变祖 · 马圣";
       customButton.append(icon, label);
       customButton.addEventListener("click", () => {
         if (pending || scope.getSnapshot().enabled) return;
@@ -650,7 +653,7 @@ function installMuskAppearanceButton(scope: PreferenceStore, presenter: SkinPres
       bindingLabel.className = "musk-appearance-binding__label";
       const bindingText = document.documentElement.lang.toLowerCase().startsWith("en")
         ? "Bind Musk slider to reasoning level"
-        : "马斯克皮肤绑定思考等级";
+        : "滑动变祖 · 马圣绑定思考等级";
       bindingLabel.textContent = bindingText;
 
       const bindingDescription = document.createElement("span");
