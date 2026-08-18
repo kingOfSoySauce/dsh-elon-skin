@@ -2,9 +2,9 @@
 
 ## 安装
 
-##### 一、提示词安装：
+- #### 方法一， 提示词安装：
 <details>
-<summary>&emsp;&emsp;点击展开</summary>
+   <summary>&emsp;&emsp;点击展开提示词</summary>
 
 复制以下提示词给 DSH；会先排查冲突再安装，所以较长：
 
@@ -24,11 +24,9 @@ dsh plugin --profile web add 'github:kingOfSoySauce/dsh-elon-skin'
 
 </details>
 
-##### 二、或者[命令安装](#cli-install)；运行前请关闭其他皮肤插件，避免冲突
+-  #### 方法二(推荐)，安装[皮肤市场](https://github.com/kingOfSoySauce/dsh-skin-market#安装皮肤市场)插件后，搜索“滑动变祖 · 马圣”，一键安装
 
-##### 三、或者通过皮肤市场一键安装（推荐）
-
-打开 DSH 的「设置 → 皮肤市场」，搜索“滑动变祖 · 马圣”，点击“一键安装”，按提示重启 DSH Web 即可。尚未安装皮肤市场？请先按[安装说明](https://github.com/kingOfSoySauce/dsh-skin-market#安装皮肤市场)完成安装。
+-  #### 方法三， 或者[命令安装](#cli-install)；运行前请关闭其他皮肤插件，避免冲突
 
 ## 更多 DSH 皮肤
 
